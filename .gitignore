@@ -66,3 +66,20 @@ nunit-*.xml
 *.log
 *.tmp
 
+# CoDo - Generated Documentation
+out/
+out/**/*
+
+# CoDo - Custom Configuration Files (keep samples)
+codedocs.yaml
+dbdocs.yaml
+queries.yaml
+
+# CoDo - Project-specific configuration directories
+.codo/
+.codo/**/*
+
+# CoDo - Schema version tracking files (generated)
+**/.schema-versions.json
+**/.schema-changelog.json
+
