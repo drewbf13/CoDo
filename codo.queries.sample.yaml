@@ -1,0 +1,10 @@
+queries:
+  - id: claims-for-participant
+    prompt: "List the most recent 10 claims for a participant. Most recent claims determined by the claims.Claim.ReceivedDate."
+    description: "Most recent 10 claims for a participant"
+    parameters:
+      - name: ReferenceId
+        description: "DSCC Id of the participant"
+        type: string
+        required: true
+

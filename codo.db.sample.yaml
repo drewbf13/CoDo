@@ -1,0 +1,113 @@
+version: 0.1
+
+# Optional: Directory where config files (.schema-versions.json, .schema-changelog.json) are stored
+# Defaults to .codo/db relative to the config file's base directory
+# config_directory: ".codo/db"
+
+# Database connection configuration
+connection:
+  connection_string: "Server=localhost;Database=YourDatabase;User Id=YourUser;Password=YourPassword;Encrypt=False"
+  trust_server_certificate: true
+
+# Schemas to include in documentation
+schemas:
+  - schema1
+  - schema2
+  - schema3
+  - schema4
+
+# Tables to include (supports wildcards like schema.*)
+include_tables:
+  - schema1.Table1
+  - schema1.Table2
+  - schema1.Table3
+  - schema1.Table4
+  - schema2.*
+  - schema3.*
+  - schema4.*
+
+# Tables to exclude
+exclude_tables:
+  - schema1.__*Migrations
+  - schema2.__*Migrations
+  - schema3.__*Migrations
+  - schema4.__*Migrations
+
+# Column naming conventions for relationship inference
+conventions:
+  - column_suffix: CodeId
+    target_schema: schema4
+    target_table: CodeValue
+    target_column: Id
+    relationship_type: convention
+    description: "All *CodeId columns reference CodeValue."
+
+# Context files to include in prompts
+context_files:
+  - path: docs/db/context.md
+    purpose: "Database context and usage patterns"
+
+# Per-object notes
+notes:
+  - object_name: schema1.Table1
+    note: |
+      The `schema1.Table1` table stores main entity information.
+
+# Declarative relationships (no FK in database)
+relationships:
+  - from: schema1.Table1.EntityId
+    to: schema2.Entity.Id
+    description: "Logical link to entity for analytics joins."
+  - from: schema1.Table1.LocationId
+    to: schema3.Location.Id
+    description: "Logical link to location for analytics joins."
+  - from: schema1.Table3.EntityId
+    to: schema2.Entity.Id
+    description: "Logical link to entity for analytics joins."
+  - from: schema1.Table4.LocationId
+    to: schema3.Location.Id
+    description: "Logical link to location for analytics joins."
+
+# LLM prompting configuration
+prompting:
+  provider: openai
+  model: gpt-4o-mini
+  temperature: 0.2
+  max_tokens: 4000
+  system_prompt: |
+    You are a senior data architect documenting SQL Server databases for analytics teams.
+    Produce concise, accurate Markdown describing intent, usage patterns, and risks.
+  # Optional: Custom prompt templates
+  # templates:
+  #   database_overview: "Custom template for database overview..."
+  #   table_overview: "Custom template for table overview..."
+  #   query_generation: "Custom template for query generation..."
+  #   query_refinement: "Custom template for query refinement..."
+
+# Output configuration
+output:
+  root: "out/db"
+  overview_file: "Database.md"
+  tables_directory: "tables"
+
+# Query configuration
+queries:
+  queries_path: ".codo/db/queries.yaml"
+  allow_ad_hoc: true
+
+# Optional: Subset diagrams for better readability when the full diagram is too large
+# Each diagram group generates a separate ER diagram section in the overview document
+diagrams:
+  - name: "Schema 1"
+    tables:
+      - schema1.*
+    include_related_tables: false
+  - name: "Schema 2"
+    tables:
+      - schema2.*
+    include_related_tables: false
+  - name: "Schema 3"
+    tables:
+      - schema3.*
+    include_related_tables: false
+
